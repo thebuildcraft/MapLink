@@ -315,6 +315,15 @@ public class DynmapConnection extends MapConnection {
         positions.clear();
         areaMarkers.clear();
 
+        if (update != null) {
+            parseDynmapMarkerUpdate(update, dimension);
+        }
+
+        ClientMapHandler.getInstance().handleMarkerWaypoints(positions);
+        ClientMapHandler.getInstance().handleAreaMarkers(areaMarkers);
+    }
+
+    private void parseDynmapMarkerUpdate(DynmapMarkerUpdate update, String dimension) {
         for (Map.Entry<String, DynmapMarkerUpdate.Set> set : update.sets.entrySet()){
             if (serverEntry.includeMarkerLayer(set.getKey())) {
                 for (Map.Entry<String, DynmapMarkerUpdate.Set.Marker> markerEntry : set.getValue().markers.entrySet()) {
@@ -355,8 +364,6 @@ public class DynmapConnection extends MapConnection {
                 }
             }
         }
-        ClientMapHandler.getInstance().handleMarkerWaypoints(positions);
-        ClientMapHandler.getInstance().handleAreaMarkers(areaMarkers);
     }
 
     Double3[] convertEllipseToPolygon(DynmapMarkerUpdate.Set.Circle circle) {
