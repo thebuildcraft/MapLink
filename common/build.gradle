@@ -18,12 +18,12 @@
  *    along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * by: Leander Knüttel
- * date: 20.09.2026
+ * date: 24.12.2026
  */
 
 plugins {
-    id 'net.neoforged.moddev' version '2.0.147' apply false
-    id 'net.neoforged.moddev.legacyforge' version '2.0.147' apply false
+    id 'net.neoforged.moddev' version '2.0.151' apply false
+    id 'net.neoforged.moddev.legacyforge' version '2.0.151' apply false
 }
 
 if (mcVers.contains("1.20.1") && mcIndex <= mcVers.indexOf("1.20.1")) {
@@ -72,28 +72,28 @@ dependencies {
 
     if (rootProject.hasProperty("xaero_no_common") && rootProject.xaero_no_common == "true") {
         if (rootProject.hasProperty("xaeros_minimap_neoforge_version") && rootProject.xaeros_minimap_neoforge_version != "") {
-            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_neoforge_version}"
+            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_neoforge_version}"
         } else {
-            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
         if (rootProject.hasProperty("xaeros_worldmap_neoforge_version") && rootProject.xaeros_worldmap_neoforge_version != "") {
-            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_neoforge_version}"
+            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_neoforge_version}"
         } else {
-            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
-        compileOnly "xaero.lib:xaerolib-neoforge-${rootProject.minecraft_version}:${rootProject.xaero_lib_version}"
+        compileOnly "xaero.lib:xaerolib-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaero_lib_version}"
     } else {
         if (rootProject.hasProperty("xaeros_minimap_neoforge_version") && rootProject.xaeros_minimap_neoforge_version != "") {
-            compileOnly "xaero.minimap:xaerominimap-common-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_neoforge_version}"
+            compileOnly "xaero.minimap:xaerominimap-common-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_neoforge_version}"
         } else {
-            compileOnly "xaero.minimap:xaerominimap-common-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            compileOnly "xaero.minimap:xaerominimap-common-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
         if (rootProject.hasProperty("xaeros_worldmap_neoforge_version") && rootProject.xaeros_worldmap_neoforge_version != "") {
-            compileOnly "xaero.map:xaeroworldmap-common-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_neoforge_version}"
+            compileOnly "xaero.map:xaeroworldmap-common-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_neoforge_version}"
         } else {
-            compileOnly "xaero.map:xaeroworldmap-common-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            compileOnly "xaero.map:xaeroworldmap-common-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
-        compileOnly "xaero.lib:xaerolib-common-${rootProject.minecraft_version}:${rootProject.xaero_lib_version}"
+        compileOnly "xaero.lib:xaerolib-common-${rootProject.xaero_mc_version}:${rootProject.xaero_lib_version}"
     }
 
     implementation "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_api_neoforge_version}"

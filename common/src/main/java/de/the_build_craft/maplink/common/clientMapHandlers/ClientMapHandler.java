@@ -36,7 +36,12 @@ import net.minecraft.Util;
 #endif
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
+#if MC_VER >= MC_26_4_0
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
+#else
 import net.minecraft.client.renderer.texture.DynamicTexture;
+#endif
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Style;
 #if MC_VER >= MC_1_21_11
@@ -58,12 +63,16 @@ import static de.the_build_craft.maplink.common.FastUpdateTask.playerPositions;
 
 /**
  * @author Leander Knüttel
- * @version 06.08.2026
+ * @version 24.12.2026
  */
 public abstract class ClientMapHandler {
     public static final String waypointPrefix = "maplink_";
     private static final Map<String, NativeImage> iconLinkToNativeImage = new HashMap<>();
+    #if MC_VER >= MC_26_4_0
+    private static final Map<String, TextureResources> iconLinkToTexture = new HashMap<>();
+    #else
     private static final Map<String, DynamicTexture> iconLinkToTexture = new HashMap<>();
+    #endif
 
     private static final Map<String, WaypointState> idToWaypointState = new ConcurrentHashMap<>();
 
@@ -147,6 +156,21 @@ public abstract class ClientMapHandler {
     }
 
     //partially from Earthcomputer/minimap-sync licensed under the MIT License
+    #if MC_VER >= MC_26_4_0
+    public static TextureResources getDynamicTexture(String link) {
+        if (iconLinkToTexture.containsKey(link)) return iconLinkToTexture.get(link);
+        if (!iconLinkToNativeImage.containsKey(link)) return null;
+        NativeImage nativeImage = iconLinkToNativeImage.get(link);
+        TextureResources texture = TextureResources.from2dImage(() -> link, nativeImage);
+        Minecraft.getInstance().getTextureManager().registerProvider(ClientMapHandler.getIconResourceLocation(link), new ExternalTextureProvider(texture));
+        TextureResources old = iconLinkToTexture.put(link, texture);
+        if (old != null) {
+            old.close();
+        }
+        nativeImage.close();
+        return texture;
+    }
+    #else
     public static DynamicTexture getDynamicTexture(String link) {
         if (iconLinkToTexture.containsKey(link)) return iconLinkToTexture.get(link);
         if (!iconLinkToNativeImage.containsKey(link)) return null;
@@ -167,6 +191,7 @@ public abstract class ClientMapHandler {
         }
         return texture;
     }
+    #endif
 
     //partially from Earthcomputer/minimap-sync licensed under the MIT License
     #if MC_VER >= MC_1_21_11

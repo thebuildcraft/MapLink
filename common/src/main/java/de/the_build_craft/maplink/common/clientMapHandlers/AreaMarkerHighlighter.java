@@ -33,7 +33,6 @@ import net.minecraft.core.Registry;
 #endif
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import xaero.map.WorldMapSession;
 import xaero.map.highlight.ChunkHighlighter;
@@ -47,7 +46,7 @@ import static de.the_build_craft.maplink.common.CommonModConfig.*;
 
 /**
  * @author Leander Knüttel
- * @version 06.08.2026
+ * @version 24.12.2026
  */
 public class AreaMarkerHighlighter extends ChunkHighlighter implements MapHighlightClearer {
     public AreaMarkerHighlighter() {
@@ -134,8 +133,8 @@ public class AreaMarkerHighlighter extends ChunkHighlighter implements MapHighli
         }
 
         for (AreaMarker areaMarker : areaMarkerSet) {
-            if (Mth.clamp(areaMarker.fillColor.a * (config.general.areaFillAlphaMul / 100f),
-                    config.general.areaFillAlphaMin / 100f,
+            if (Math.min(Math.max(areaMarker.fillColor.a * (config.general.areaFillAlphaMul / 100f),
+                    config.general.areaFillAlphaMin / 100f),
                     config.general.areaFillAlphaMax / 100f) > 0) {
                 names.add(toName.apply(areaMarker));
             }
@@ -173,8 +172,8 @@ public class AreaMarkerHighlighter extends ChunkHighlighter implements MapHighli
         Set<AreaMarker> areaMarkerSet = directions.get(0);
 
         for (AreaMarker areaMarker : areaMarkerSet) {
-            if (Mth.clamp(areaMarker.fillColor.a * (config.general.areaFillAlphaMul / 100f),
-                    config.general.areaFillAlphaMin / 100f,
+            if (Math.min(Math.max(areaMarker.fillColor.a * (config.general.areaFillAlphaMul / 100f),
+                    config.general.areaFillAlphaMin / 100f),
                     config.general.areaFillAlphaMax / 100f) > 0) {
                 return true;
             }

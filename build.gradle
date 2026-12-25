@@ -19,7 +19,7 @@
  *    along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * file changed by: Leander Knüttel
- * date: 06.08.2026
+ * date: 24.12.2026
  */
 
 plugins {
@@ -80,6 +80,7 @@ writeBuildGradlePredefine(rootProject.mcVers, rootProject.mcIndex)
 
 // Sets up the version string (the name we use for our jar)
 rootProject.versionStr = rootProject.mod_version + "-" + rootProject.file_name
+rootProject.ext.xaero_mc_version = rootProject.hasProperty("xaero_mc_version") ? rootProject.xaero_mc_version : rootProject.minecraft_version
 
 subprojects { p ->
     // Apply plugins

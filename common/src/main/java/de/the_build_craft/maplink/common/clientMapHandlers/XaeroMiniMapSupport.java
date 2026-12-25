@@ -26,7 +26,11 @@ import de.the_build_craft.maplink.common.AbstractModInitializer;
 import de.the_build_craft.maplink.common.MainThreadTaskQueue;
 import de.the_build_craft.maplink.common.waypoints.*;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+#if MC_VER >= MC_26_4_0
+import net.minecraft.client.renderer.texture.TextureResources;
+#else
 import net.minecraft.client.renderer.texture.DynamicTexture;
+#endif
 #if MC_VER >= MC_1_19_4
 import org.joml.Matrix4f;
 #else
@@ -52,7 +56,7 @@ import static de.the_build_craft.maplink.common.CommonModConfig.getPlayerWaypoin
 
 /**
  * @author Leander Knüttel
- * @version 06.08.2026
+ * @version 24.12.2026
  */
 public class XaeroMiniMapSupport implements IXaeroMiniMapSupport {
     private static XaeroMiniMapSupport instance;
@@ -62,7 +66,11 @@ public class XaeroMiniMapSupport implements IXaeroMiniMapSupport {
     public static final Map<String, TempWaypoint> idToHudMarker = new ConcurrentHashMap<>();
     public static final Map<String, TempWaypoint> idToMiniMapMarker = new ConcurrentHashMap<>();
 
+    #if MC_VER >= MC_26_4_0
+    private final Map<TextureResources, List<XaeroIconRenderData>> textureToData = new Object2ObjectOpenHashMap<>();
+    #else
     private final Map<DynamicTexture, List<XaeroIconRenderData>> textureToData = new Object2ObjectOpenHashMap<>();
+    #endif
     int xaeroAutoConvertToKmThreshold;
 
     public XaeroMiniMapSupport() {
@@ -168,8 +176,13 @@ public class XaeroMiniMapSupport implements IXaeroMiniMapSupport {
         return xaeroAutoConvertToKmThreshold;
     }
 
+    #if MC_VER >= MC_26_4_0
+    @Override
+    public void batchDrawCustomIcon(Matrix4f matrix, TextureResources dynamicTexture, float x, float y, int width, int height, float a) {
+    #else
     @Override
     public void batchDrawCustomIcon(Matrix4f matrix, DynamicTexture dynamicTexture, float x, float y, int width, int height, float a) {
+    #endif
         if (dynamicTexture == null) return;
         if (!textureToData.containsKey(dynamicTexture)) textureToData.put(dynamicTexture, new ArrayList<>());
         try {
@@ -209,6 +222,10 @@ public class XaeroMiniMapSupport implements IXaeroMiniMapSupport {
                 RenderSystem::bindTexture,
                 CustomRenderTypes.GUI_NEAREST);
                 #endif
+        #if MC_VER >= MC_26_4_0
+        for (Map.Entry<TextureResources, List<XaeroIconRenderData>> iconData : textureToData.entrySet()) {
+            BufferBuilder buffer = renderer.begin(iconData.getKey().textureView());
+        #else
         for (Map.Entry<DynamicTexture, List<XaeroIconRenderData>> iconData : textureToData.entrySet()) {
             #if MC_VER >= MC_26_1_0
             BufferBuilder buffer = renderer.begin(iconData.getKey().getTextureView());
@@ -217,6 +234,7 @@ public class XaeroMiniMapSupport implements IXaeroMiniMapSupport {
             #else
             BufferBuilder buffer = renderer.begin(iconData.getKey().getId());
             #endif
+        #endif
 
             for (XaeroIconRenderData xaeroIconRenderData : iconData.getValue()) {
                 Matrix4f pose = xaeroIconRenderData.pose;

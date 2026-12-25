@@ -22,11 +22,15 @@ package de.the_build_craft.maplink.common.waypoints;
 
 import de.the_build_craft.maplink.common.clientMapHandlers.ClientMapHandler;
 import de.the_build_craft.maplink.common.clientMapHandlers.XaeroClientMapHandler;
+#if MC_VER >= MC_26_4_0
+import net.minecraft.client.renderer.texture.TextureResources;
+#else
 import net.minecraft.client.renderer.texture.DynamicTexture;
+#endif
 
 /**
  * @author Leander Knüttel
- * @version 15.02.2026
+ * @version 24.12.2026
  */
 public class WaypointState {
     public boolean renderOnHud = true;
@@ -44,7 +48,11 @@ public class WaypointState {
     public final boolean isPlayer;
 
     private final String iconLink;
+    #if MC_VER >= MC_26_4_0
+    private TextureResources dynamicTexture;
+    #else
     private DynamicTexture dynamicTexture;
+    #endif
     private Object xaeroIcon;
 
     public WaypointState(String name, String iconLink, boolean isPlayer, boolean isTemp) {
@@ -55,7 +63,11 @@ public class WaypointState {
         this.isTemp = isTemp;
     }
 
+    #if MC_VER >= MC_26_4_0
+    public TextureResources getDynamicTexture() {
+    #else
     public DynamicTexture getDynamicTexture() {
+    #endif
         if (dynamicTexture != null) return dynamicTexture;
         dynamicTexture = ClientMapHandler.getDynamicTexture(iconLink);
         return dynamicTexture;
