@@ -33,7 +33,11 @@ import de.the_build_craft.maplink.common.waypoints.CustomWorldMapWaypoint;
 import de.the_build_craft.maplink.common.waypoints.Int3;
 import de.the_build_craft.maplink.common.waypoints.Position;
 import de.the_build_craft.maplink.common.waypoints.WaypointState;
+#if MC_VER >= MC_26_4_0
+import net.minecraft.client.renderer.texture.TextureResources;
+#else
 import net.minecraft.client.renderer.texture.DynamicTexture;
+#endif
 import xaero.map.WorldMap;
 import xaero.map.common.config.option.WorldMapProfiledConfigOptions;
 #if MC_VER >= MC_1_21_11
@@ -55,7 +59,7 @@ import static de.the_build_craft.maplink.common.CommonModConfig.getPlayerWaypoin
 
 /**
  * @author Leander Knüttel
- * @version 06.08.2026
+ * @version 24.12.2026
  */
 public class XaeroWorldMapSupport implements IXaeroWorldMapSupport {
     private static XaeroWorldMapSupport instance;
@@ -129,13 +133,21 @@ public class XaeroWorldMapSupport implements IXaeroWorldMapSupport {
     public Object getXaeroIcon(String link) {
         if (iconLinkToXaeroIcon.containsKey(link))
             return iconLinkToXaeroIcon.get(link);
+        #if MC_VER >= MC_26_4_0
+        TextureResources dynamicTexture = ClientMapHandler.getDynamicTexture(link);
+        if (dynamicTexture == null) return null;
+        GpuTexture texture = dynamicTexture.texture();
+        XaeroIcon icon = XaeroIconAtlas.Builder.begin().setPreparedTexture(texture)
+                .setIconWidth(texture.getWidth(0)).setWidth(texture.getWidth(0)).build().createIcon();
+        #elif MC_VER >= MC_1_21_5
         DynamicTexture dynamicTexture = ClientMapHandler.getDynamicTexture(link);
         if (dynamicTexture == null) return null;
-        #if MC_VER >= MC_1_21_5
         GpuTexture texture = dynamicTexture.getTexture();
         XaeroIcon icon = XaeroIconAtlas.Builder.begin().setPreparedTexture(texture)
                 .setIconWidth(texture.getWidth(0)).setWidth(texture.getWidth(0)).build().createIcon();
         #else
+        DynamicTexture dynamicTexture = ClientMapHandler.getDynamicTexture(link);
+        if (dynamicTexture == null) return null;
         int textureId = dynamicTexture.getId();
         XaeroIcon icon = XaeroIconAtlas.Builder.begin().setPreparedTexture(textureId)
             .setIconWidth(dynamicTexture.getPixels().getWidth()).setWidth(dynamicTexture.getPixels().getWidth()).build().createIcon();

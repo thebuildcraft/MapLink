@@ -19,12 +19,12 @@
  *    along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * file changed by: Leander Knüttel
- * date: 20.09.2026
+ * date: 24.12.2026
  */
 
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.17.9" apply false
-    id "net.fabricmc.fabric-loom-remap" version "1.17.9" apply false
+    id "net.fabricmc.fabric-loom" version "1.19.7" apply false
+    id "net.fabricmc.fabric-loom-remap" version "1.19.7" apply false
 }
 
 if (rootProject.minecraft_version.startsWith("1")) {
@@ -98,31 +98,31 @@ dependencies {
 
     if (rootProject.enable_xaeros_minimap == "true") {
         if (rootProject.hasProperty("xaeros_minimap_fabric_version") && rootProject.xaeros_minimap_fabric_version != "") {
-            modDep "xaero.minimap:xaerominimap-fabric-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_fabric_version}"
+            modDep "xaero.minimap:xaerominimap-fabric-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_fabric_version}"
         } else {
-            modDep "xaero.minimap:xaerominimap-fabric-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            modDep "xaero.minimap:xaerominimap-fabric-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
     } else {
         if (rootProject.hasProperty("xaeros_minimap_fabric_version") && rootProject.xaeros_minimap_fabric_version != "") {
-            modCompileDep "xaero.minimap:xaerominimap-fabric-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_fabric_version}"
+            modCompileDep "xaero.minimap:xaerominimap-fabric-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_fabric_version}"
         } else {
-            modCompileDep "xaero.minimap:xaerominimap-fabric-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            modCompileDep "xaero.minimap:xaerominimap-fabric-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
     }
     if (rootProject.enable_xaeros_worldmap == "true") {
         if (rootProject.hasProperty("xaeros_worldmap_fabric_version") && rootProject.xaeros_worldmap_fabric_version != "") {
-            modDep "xaero.map:xaeroworldmap-fabric-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_fabric_version}"
+            modDep "xaero.map:xaeroworldmap-fabric-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_fabric_version}"
         } else {
-            modDep "xaero.map:xaeroworldmap-fabric-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            modDep "xaero.map:xaeroworldmap-fabric-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
     } else {
         if (rootProject.hasProperty("xaeros_worldmap_fabric_version") && rootProject.xaeros_worldmap_fabric_version != "") {
-            modCompileDep "xaero.map:xaeroworldmap-fabric-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_fabric_version}"
+            modCompileDep "xaero.map:xaeroworldmap-fabric-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_fabric_version}"
         } else {
-            modCompileDep "xaero.map:xaeroworldmap-fabric-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            modCompileDep "xaero.map:xaeroworldmap-fabric-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
     }
-    modCompileDep "xaero.lib:xaerolib-fabric-${rootProject.minecraft_version}:${rootProject.xaero_lib_version}"
+    modCompileDep "xaero.lib:xaerolib-fabric-${rootProject.xaero_mc_version}:${rootProject.xaero_lib_version}"
 }
 
 tasks.register('deleteResources', Delete) {

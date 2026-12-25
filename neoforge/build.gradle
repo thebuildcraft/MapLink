@@ -19,11 +19,11 @@
  *    along with this program.  If not, see <https://www.gnu.org/licenses/>.
  *
  * file changed by: Leander Knüttel
- * date: 20.09.2026
+ * date: 24.12.2026
  */
 
 plugins {
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.151'
 }
 
 neoForge {
@@ -81,31 +81,31 @@ dependencies {
 
     if (rootProject.enable_xaeros_minimap == "true") {
         if (rootProject.hasProperty("xaeros_minimap_neoforge_version") && rootProject.xaeros_minimap_neoforge_version != "") {
-            implementation "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_neoforge_version}"
+            implementation "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_neoforge_version}"
         } else {
-            implementation "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            implementation "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
     } else {
         if (rootProject.hasProperty("xaeros_minimap_neoforge_version") && rootProject.xaeros_minimap_neoforge_version != "") {
-            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_minimap_neoforge_version}"
+            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_minimap_neoforge_version}"
         } else {
-            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_minimap_version}"
+            compileOnly "xaero.minimap:xaerominimap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_minimap_version}"
         }
     }
     if (rootProject.enable_xaeros_worldmap == "true") {
         if (rootProject.hasProperty("xaeros_worldmap_neoforge_version") && rootProject.xaeros_worldmap_neoforge_version != "") {
-            implementation "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_neoforge_version}"
+            implementation "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_neoforge_version}"
         } else {
-            implementation "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            implementation "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
     } else {
         if (rootProject.hasProperty("xaeros_worldmap_neoforge_version") && rootProject.xaeros_worldmap_neoforge_version != "") {
-            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.xaeros_worldmap_neoforge_version}"
+            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaeros_worldmap_neoforge_version}"
         } else {
-            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.minecraft_version}:${rootProject.default_xaeros_worldmap_version}"
+            compileOnly "xaero.map:xaeroworldmap-neoforge-${rootProject.xaero_mc_version}:${rootProject.default_xaeros_worldmap_version}"
         }
     }
-    compileOnly "xaero.lib:xaerolib-neoforge-${rootProject.minecraft_version}:${rootProject.xaero_lib_version}"
+    compileOnly "xaero.lib:xaerolib-neoforge-${rootProject.xaero_mc_version}:${rootProject.xaero_lib_version}"
 }
 
 tasks.register('deleteResources', Delete) {

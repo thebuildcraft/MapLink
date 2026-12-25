@@ -20,14 +20,12 @@
 
 package de.the_build_craft.maplink.common.waypoints;
 
-import net.minecraft.util.Mth;
-
 import java.util.List;
 import java.util.Objects;
 
 /**
  * @author Leander Knüttel
- * @version 08.03.2026
+ * @version 24.12.2026
  */
 public class Color {
     public final int r;
@@ -114,7 +112,7 @@ public class Color {
             g += c.g * factor;
             b += c.b * factor;
         }
-        float a = Mth.clamp(currAlphaMax * alphaMul, alphaMin, alphaMax);
+        float a = Math.min(Math.max(currAlphaMax * alphaMul, alphaMin), alphaMax);
         return new Color(Math.round(r), Math.round(g), Math.round(b), a);
     }
 
